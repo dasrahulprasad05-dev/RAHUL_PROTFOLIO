@@ -8,6 +8,7 @@ import {
   Search, ExternalLink, ArrowRight, Filter, Sparkles, FolderGit2
 } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
+import NeonSwimBackdrop from "@/components/NeonSwimBackdrop";
 import { api, type ProjectWithTech } from "@/lib/api";
 
 const categories = ["All", "AI/ML", "Data", "Web", "Hackathon"];
@@ -160,6 +161,7 @@ export default function WorkPage() {
                     >
                       <Link href={`/work/${project.slug}`} className="block group h-full">
                         <div className="card h-full flex flex-col relative overflow-hidden border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-brand)]/60 hover:shadow-xl hover:shadow-[var(--color-brand)]/5 transition-all duration-300">
+                          <NeonSwimBackdrop />
                           {/* Category Colored Top Accent Line */}
                           <div className={`h-1.5 w-full bg-gradient-to-r ${gradientClass} absolute top-0 left-0 right-0`} />
 

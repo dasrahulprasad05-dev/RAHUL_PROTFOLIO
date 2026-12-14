@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { api, type ProjectWithTech } from "@/lib/api";
 import MarkdownViewer from "@/components/MarkdownViewer";
+import NeonSwimBackdrop from "@/components/NeonSwimBackdrop";
 
 export default function ProjectPage() {
   const params = useParams();
@@ -136,7 +137,7 @@ export default function ProjectPage() {
           transition={{ duration: 0.4 }}
           className="card p-6 sm:p-8 mb-10 border-[var(--color-border)] bg-[var(--color-surface)] relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-brand-glow)] rounded-full blur-3xl pointer-events-none" />
+          <NeonSwimBackdrop variant="intense" />
 
           {/* Badges */}
           <div className="flex flex-wrap items-center gap-2.5 mb-4">

@@ -21,6 +21,7 @@ import {
   Award
 } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
+import NeonSwimBackdrop from "@/components/NeonSwimBackdrop";
 import { api, type Skill, type Education, type Achievement, type ProjectWithTech } from "@/lib/api";
 
 export default function ResumePage() {
@@ -245,8 +246,9 @@ export default function ResumePage() {
                   {projects.map((proj, idx) => (
                     <div
                       key={proj.id}
-                      className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-alt)]/60 border border-[var(--color-border-subtle)] hover:border-[var(--color-border)] transition-all"
+                      className="relative overflow-hidden isolate p-4 sm:p-5 rounded-xl bg-[var(--color-surface-alt)]/60 border border-[var(--color-border-subtle)] hover:border-[var(--color-border)] transition-all"
                     >
+                      <NeonSwimBackdrop />
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                         <div className="flex items-center gap-2">
                           <h4 className="font-bold text-base text-[var(--color-text-primary)]">

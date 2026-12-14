@@ -9,6 +9,7 @@ import {
   Zap, Code2, Layers, Rocket
 } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
+import NeonSwimBackdrop from "@/components/NeonSwimBackdrop";
 import { api, type ProjectWithTech, type BuildLog } from "@/lib/api";
 import { fallbackProjects, fallbackSettings, fallbackBuildLogs } from "@/lib/fallbackData";
 
@@ -253,6 +254,7 @@ export default function HomePage() {
       {currentProject && (
         <SectionWrapper className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
           <div className="card border-[var(--color-brand)]/20 bg-gradient-to-br from-[var(--color-surface-elevated)] to-[var(--color-brand-glow)] overflow-hidden">
+            <NeonSwimBackdrop variant="intense" />
             {/* Left accent bar */}
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[var(--color-brand)] to-[var(--color-accent)]" />
             
@@ -386,6 +388,7 @@ export default function HomePage() {
               >
                 <Link href={`/work/${project.slug}`} className="block group">
                   <div className={`card h-full flex flex-col ${getCategoryAccent(project.category)} hover:shadow-xl hover:shadow-[var(--color-brand)]/5 hover:scale-[1.01] transition-all duration-300`}>
+                    <NeonSwimBackdrop />
                     {/* Status */}
                     <div className="flex items-center justify-between mb-4">
                       <span className={`text-xs font-mono font-semibold status-${project.status}`}>
