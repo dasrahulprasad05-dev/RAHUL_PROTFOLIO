@@ -127,8 +127,8 @@ export default function Navbar() {
           backgroundColor: mobileOpen
             ? "var(--color-surface)"
             : scrolled
-            ? "color-mix(in srgb, var(--color-surface) 94%, transparent)"
-            : "color-mix(in srgb, var(--color-surface) 82%, transparent)",
+            ? "color-mix(in oklab, var(--color-surface) 95%, transparent)"
+            : "color-mix(in oklab, var(--color-surface) 88%, transparent)",
         }}
       >
         <nav

@@ -111,8 +111,8 @@ export default function ResumePage() {
                   </div>
                   <div>
                     <h2 className="font-bold text-lg text-[var(--color-text-primary)]">Rahul Prasad Das</h2>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full mt-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Available for Hire
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 rounded-full mt-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" /> Available for Hire
                     </span>
                   </div>
                 </div>
@@ -172,15 +172,15 @@ export default function ResumePage() {
                     <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Projects</div>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
-                    <div className="text-2xl font-black font-mono text-emerald-400">33+</div>
+                    <div className="text-2xl font-black font-mono text-emerald-700 dark:text-emerald-300">33+</div>
                     <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Tech Skills</div>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
-                    <div className="text-2xl font-black font-mono text-amber-400">3+</div>
+                    <div className="text-2xl font-black font-mono text-amber-700 dark:text-amber-300">3+</div>
                     <div className="text-xs text-[var(--color-text-muted)] mt-0.5">AI Deployments</div>
                   </div>
                   <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
-                    <div className="text-2xl font-black font-mono text-cyan-400">2027</div>
+                    <div className="text-2xl font-black font-mono text-cyan-700 dark:text-cyan-300">2027</div>
                     <div className="text-xs text-[var(--color-text-muted)] mt-0.5">Grad Year</div>
                   </div>
                 </div>
@@ -324,7 +324,7 @@ export default function ResumePage() {
                         {edu.location && ` • ${edu.location}`}
                       </p>
                       {edu.grade && (
-                        <p className="text-xs font-mono text-emerald-400 mt-1">
+                        <p className="text-xs font-mono text-emerald-700 dark:text-emerald-300 mt-1">
                           Grade / CGPA: {edu.grade}
                         </p>
                       )}

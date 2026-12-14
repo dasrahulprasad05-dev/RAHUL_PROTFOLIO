@@ -142,8 +142,8 @@ export default function ProjectPage() {
           {/* Badges */}
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
             {project.liveUrl ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live Deployment
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" /> Live Deployment
               </span>
             ) : (
               <span className={`text-xs font-mono font-semibold status-${project.status}`}>
@@ -152,7 +152,7 @@ export default function ProjectPage() {
             )}
             <span className="badge text-xs font-mono">{project.category}</span>
             {project.featured && (
-              <span className="text-xs font-mono font-bold text-[var(--color-warning)] bg-[var(--color-warning)]/10 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-mono font-bold text-[var(--color-warning)] bg-[var(--color-warning)]/12 border border-[var(--color-warning)]/25 px-2.5 py-1 rounded-full">
                 FEATURED PROJECT
               </span>
             )}
@@ -162,9 +162,35 @@ export default function ProjectPage() {
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-8">
+          <p className="text-base sm:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-6">
             {project.shortDescription}
           </p>
+
+          {/* Quick Overview Metadata Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+            <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">Domain</div>
+              <div className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)] mt-0.5">{project.category}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">Status</div>
+              <div className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)] mt-0.5 capitalize">
+                {project.status.replace("-", " ")}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">Tech Stack</div>
+              <div className="text-xs sm:text-sm font-bold text-[var(--color-text-primary)] mt-0.5">
+                {project.technologies.length} Technologies
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-muted)]">Availability</div>
+              <div className="text-xs sm:text-sm font-bold text-[var(--color-brand)] mt-0.5">
+                {project.liveUrl ? "Live + Source" : "Open Source"}
+              </div>
+            </div>
+          </div>
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--color-border-subtle)]">

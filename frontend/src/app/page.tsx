@@ -144,9 +144,9 @@ export default function HomePage() {
             maskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
           }}
         >
-          <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[var(--color-brand)] opacity-[0.08] blur-[120px] animate-float-slow" />
-          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--color-accent)] opacity-[0.06] blur-[120px] animate-float-slow" style={{ animationDelay: '-3s' }} />
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[var(--color-brand)] to-[var(--color-accent)] opacity-[0.04] blur-[100px] animate-float-slow" style={{ animationDelay: '-1.5s' }} />
+          <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[var(--color-brand)] opacity-[0.08] blur-[120px]" />
+          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--color-accent)] opacity-[0.06] blur-[120px]" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[var(--color-brand)] to-[var(--color-accent)] opacity-[0.04] blur-[100px]" />
         </div>
 
         {/* Decorative grid pattern */}
@@ -386,11 +386,11 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
               >
-                <Link href={`/work/${project.slug}`} className="block group">
-                  <div className={`card h-full flex flex-col ${getCategoryAccent(project.category)} hover:shadow-xl hover:shadow-[var(--color-brand)]/5 hover:scale-[1.01] transition-all duration-300`}>
+                <Link href={`/work/${project.slug}`} className="block group h-full">
+                  <div className={`card h-full flex flex-col ${getCategoryAccent(project.category)}`}>
                     <NeonSwimBackdrop />
                     {/* Status */}
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center justify-between gap-2 mb-4">
                       <span className={`text-xs font-mono font-semibold status-${project.status}`}>
                         {project.status.replace("-", " ").toUpperCase()}
                       </span>
@@ -398,14 +398,22 @@ export default function HomePage() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg font-bold mb-2 group-hover:text-[var(--color-brand)] transition-colors">
+                    <h3 className="text-lg font-bold mb-2 text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] transition-colors">
                       {project.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-sm text-[var(--color-text-secondary)] mb-4 flex-1">
+                    <p className="text-sm text-[var(--color-text-secondary)] mb-4 flex-1 leading-relaxed">
                       {project.shortDescription}
                     </p>
+
+                    {/* Impact highlight */}
+                    {project.results && (
+                      <div className="mb-4 px-3 py-2 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] text-xs text-[var(--color-text-secondary)] line-clamp-2">
+                        <span className="font-mono font-semibold text-[var(--color-brand)]">Impact: </span>
+                        {project.results}
+                      </div>
+                    )}
 
                     {/* Tech */}
                     <div className="flex flex-wrap gap-1.5 mb-4">
@@ -424,9 +432,9 @@ export default function HomePage() {
                     {/* Links */}
                     <div className="flex items-center gap-3 pt-3 border-t border-[var(--color-border-subtle)]">
                       {project.liveUrl && (
-                        <span className="text-xs font-medium text-[var(--color-success)] flex items-center gap-1">
+                        <span className="text-xs font-semibold text-[var(--color-success)] flex items-center gap-1.5">
                           <span className="live-dot" style={{ width: 6, height: 6 }} />
-                          <span className="ml-1">Live</span>
+                          <span>Live</span>
                         </span>
                       )}
                       {project.githubUrl && (
@@ -434,8 +442,8 @@ export default function HomePage() {
                           <Github size={12} /> Code
                         </span>
                       )}
-                      <span className="ml-auto text-xs text-[var(--color-brand)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                        View Case Study <ArrowRight size={12} />
+                      <span className="ml-auto text-xs font-mono font-semibold text-[var(--color-brand)] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                        Case Study <ArrowRight size={12} />
                       </span>
                     </div>
                   </div>

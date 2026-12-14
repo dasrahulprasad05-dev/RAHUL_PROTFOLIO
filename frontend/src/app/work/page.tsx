@@ -153,24 +153,23 @@ export default function WorkPage() {
                   return (
                     <motion.div
                       key={project.id}
-                      layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.3, delay: i * 0.04 }}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 12 }}
+                      transition={{ duration: 0.25, delay: Math.min(i * 0.03, 0.2) }}
                     >
                       <Link href={`/work/${project.slug}`} className="block group h-full">
-                        <div className="card h-full flex flex-col relative overflow-hidden border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-brand)]/60 hover:shadow-xl hover:shadow-[var(--color-brand)]/5 transition-all duration-300">
+                        <div className="card h-full flex flex-col relative overflow-hidden border-[var(--color-border)] bg-[var(--color-surface)]">
                           <NeonSwimBackdrop />
                           {/* Category Colored Top Accent Line */}
                           <div className={`h-1.5 w-full bg-gradient-to-r ${gradientClass} absolute top-0 left-0 right-0`} />
 
                           {/* Top Row */}
-                          <div className="flex items-center justify-between mt-2 mb-3">
-                            <div className="flex items-center gap-2">
+                          <div className="flex items-center justify-between gap-2 mt-2 mb-3">
+                            <div className="flex flex-wrap items-center gap-2">
                               {project.liveUrl ? (
-                                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> LIVE
+                                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" /> LIVE
                                 </span>
                               ) : (
                                 <span className={`text-[11px] font-mono font-semibold status-${project.status}`}>
@@ -178,7 +177,7 @@ export default function WorkPage() {
                                 </span>
                               )}
                               {project.featured && (
-                                <span className="text-[10px] font-mono font-bold text-[var(--color-warning)] bg-[var(--color-warning)]/10 px-2 py-0.5 rounded-full">
+                                <span className="text-[10px] font-mono font-bold text-[var(--color-warning)] bg-[var(--color-warning)]/12 border border-[var(--color-warning)]/25 px-2 py-0.5 rounded-full">
                                   FEATURED
                                 </span>
                               )}
@@ -192,16 +191,24 @@ export default function WorkPage() {
                             {project.title}
                           </h3>
 
-                          <p className="text-sm text-[var(--color-text-secondary)] mb-5 flex-1 leading-relaxed line-clamp-3">
+                          <p className="text-sm text-[var(--color-text-secondary)] mb-4 flex-1 leading-relaxed line-clamp-3">
                             {project.shortDescription}
                           </p>
+
+                          {/* Impact / Results Highlight */}
+                          {project.results && (
+                            <div className="mb-4 px-3 py-2 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] text-xs text-[var(--color-text-secondary)] line-clamp-2">
+                              <span className="font-mono font-semibold text-[var(--color-brand)]">Outcome: </span>
+                              {project.results}
+                            </div>
+                          )}
 
                           {/* Tech Stack Pills */}
                           <div className="flex flex-wrap gap-1.5 mb-5">
                             {project.technologies.slice(0, 5).map((tech) => (
                               <span
                                 key={tech.id}
-                                className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] text-[var(--color-text-muted)]"
+                                className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--color-surface-alt)] border border-[var(--color-border)] text-[var(--color-text-secondary)]"
                               >
                                 {tech.name}
                               </span>
@@ -217,17 +224,17 @@ export default function WorkPage() {
                           <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border-subtle)] text-xs">
                             <div className="flex items-center gap-3">
                               {project.liveUrl && (
-                                <span className="font-medium text-emerald-400 flex items-center gap-1 font-mono">
+                                <span className="font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1 font-mono">
                                   <ExternalLink size={12} /> Live Demo
                                 </span>
                               )}
                               {project.githubUrl && (
-                                <span className="font-medium text-[var(--color-text-muted)] flex items-center gap-1 font-mono hover:text-[var(--color-text-primary)]">
+                                <span className="font-medium text-[var(--color-text-muted)] flex items-center gap-1 font-mono group-hover:text-[var(--color-text-primary)]">
                                   <Github size={12} /> Source
                                 </span>
                               )}
                             </div>
-                            <span className="text-[var(--color-brand)] font-mono font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                            <span className="text-[var(--color-brand)] font-mono font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                               Case Study <ArrowRight size={13} />
                             </span>
                           </div>

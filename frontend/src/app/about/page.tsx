@@ -247,7 +247,7 @@ export default function AboutPage() {
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <h3 className="font-bold text-base text-[var(--color-text-primary)]">{edu.degree}</h3>
                     {edu.current && (
-                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 rounded-full font-bold">
                         CURRENT
                       </span>
                     )}

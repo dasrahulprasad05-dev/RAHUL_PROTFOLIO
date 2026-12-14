@@ -306,7 +306,7 @@ export default function LabPage() {
                     </div>
                     <div className="p-2 rounded bg-[var(--color-surface-alt)]">
                       <span className="text-[var(--color-text-muted)] block">Similarity Metric:</span>
-                      <span className="text-emerald-400 font-bold">Cosine (k=3)</span>
+                      <span className="text-emerald-700 dark:text-emerald-300 font-bold">Cosine (k=3)</span>
                     </div>
                   </div>
                 </div>
@@ -317,11 +317,11 @@ export default function LabPage() {
                 <div className="card p-6 border-[var(--color-border)] bg-[var(--color-surface)]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[var(--color-border-subtle)]">
                     <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)] flex items-center gap-1.5">
-                      <Activity size={14} className="text-emerald-400" /> Pipeline Execution Telemetry
+                      <Activity size={14} className="text-emerald-700 dark:text-emerald-300" /> Pipeline Execution Telemetry
                     </span>
                     {ragResult && (
                       <div className="flex items-center gap-3 text-xs font-mono">
-                        <span className="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 rounded-full font-bold">
                           Confidence: {ragResult.confidence}%
                         </span>
                         <span className="text-[var(--color-text-muted)]">
@@ -346,7 +346,7 @@ export default function LabPage() {
                             >
                               <div className="flex items-center justify-between text-[11px] mb-1.5 text-[var(--color-brand)]">
                                 <span className="font-bold">[{chunk.id}] {chunk.title}</span>
-                                <span className="text-emerald-400">Score: {chunk.score}</span>
+                                <span className="text-emerald-700 dark:text-emerald-300">Score: {chunk.score}</span>
                               </div>
                               <p className="text-[var(--color-text-secondary)] leading-relaxed">
                                 {chunk.content}
@@ -359,7 +359,7 @@ export default function LabPage() {
                       {/* Grounded Response */}
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-mono font-bold text-emerald-400">
+                          <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
                             2. Synthesized Grounded Response
                           </span>
                           <button
@@ -368,7 +368,7 @@ export default function LabPage() {
                           >
                             {ragCopied ? (
                               <>
-                                <Check size={12} className="text-emerald-400" /> Copied
+                                <Check size={12} className="text-emerald-700 dark:text-emerald-300" /> Copied
                               </>
                             ) : (
                               <>
@@ -471,7 +471,7 @@ export default function LabPage() {
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="font-mono text-xs font-bold text-emerald-400">
+                            <div className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300">
                               ${costPerCall < 0.0001 ? "< $0.0001" : `$${costPerCall.toFixed(5)}`}
                             </div>
                             <div className="text-[10px] text-[var(--color-text-muted)] font-mono">

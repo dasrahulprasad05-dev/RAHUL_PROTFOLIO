@@ -77,7 +77,7 @@ export default function ContactPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-12"
                 >
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
+                  <div className="w-16 h-16 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mx-auto mb-4 border border-emerald-500/25">
                     <CheckCircle size={32} />
                   </div>
                   <h2 className="text-2xl font-bold mb-2 text-[var(--color-text-primary)]">
@@ -209,7 +209,7 @@ export default function ContactPage() {
                     className="p-1.5 rounded-lg hover:bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-brand)] transition-colors"
                     title="Copy email to clipboard"
                   >
-                    {emailCopied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+                    {emailCopied ? <Check size={14} className="text-emerald-700 dark:text-emerald-300" /> : <Copy size={14} />}
                   </button>
                 </div>
 
@@ -284,7 +284,7 @@ export default function ContactPage() {
 
             {/* SLA / Availability Card */}
             <div className="card p-5 border-[var(--color-border)] bg-[var(--color-surface)] relative overflow-hidden">
-              <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-emerald-400">
+              <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
                 <Clock size={14} /> Fast Turnaround Guarantee
               </div>
               <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
