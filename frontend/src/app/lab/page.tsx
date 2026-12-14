@@ -178,7 +178,7 @@ export default function LabPage() {
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-medium transition-all ${
                     active
-                      ? "text-black font-bold"
+                      ? "text-white font-bold"
                       : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-alt)]"
                   }`}
                 >
@@ -207,7 +207,7 @@ export default function LabPage() {
               <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--color-text-muted)] block mb-4">
                 Architecture Pipeline Flow
               </span>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 {[
                   { step: 1, title: "1. Vector Embedding", desc: "Query → 384d Dense Vector", icon: Cpu },
                   { step: 2, title: "2. Vector Search", desc: "ChromaDB Cosine Match", icon: Database },
@@ -250,7 +250,7 @@ export default function LabPage() {
                     rows={4}
                     value={ragQuery}
                     onChange={(e) => setRagQuery(e.target.value)}
-                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl p-3 text-sm focus:outline-none focus:border-[var(--color-brand)] font-mono text-[var(--color-text-primary)] transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl p-3 text-base sm:text-sm focus:outline-none focus:border-[var(--color-brand)] font-mono text-[var(--color-text-primary)] transition-colors"
                     placeholder="Enter a prompt to simulate retrieval..."
                   />
 
@@ -405,7 +405,7 @@ export default function LabPage() {
                     rows={7}
                     value={tokenText}
                     onChange={(e) => setTokenText(e.target.value)}
-                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl p-3 text-sm focus:outline-none focus:border-[var(--color-brand)] font-mono text-[var(--color-text-primary)] transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl p-3 text-base sm:text-sm focus:outline-none focus:border-[var(--color-brand)] font-mono text-[var(--color-text-primary)] transition-colors"
                     placeholder="Type or paste prompt text here..."
                   />
 
@@ -493,11 +493,11 @@ export default function LabPage() {
           <SectionWrapper delay={0.12}>
             <div className="card p-6 sm:p-8 max-w-4xl mx-auto space-y-6 border-[var(--color-border)] bg-[var(--color-surface)]">
               {/* Presets */}
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border-subtle)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--color-border-subtle)]">
                 <span className="text-xs font-mono text-[var(--color-text-muted)] uppercase tracking-wider">
                   Preset Demonstrations:
                 </span>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setSimilarityPreset("high")}
                     className="text-xs font-mono px-2.5 py-1 rounded bg-[var(--color-surface-alt)] hover:text-[var(--color-brand)] border border-[var(--color-border-subtle)]"

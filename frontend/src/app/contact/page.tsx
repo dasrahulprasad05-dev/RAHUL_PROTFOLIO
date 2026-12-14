@@ -106,7 +106,7 @@ export default function ContactPage() {
                         placeholder="John Doe"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border)] text-base sm:text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
                       />
                     </div>
                     <div>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                         placeholder="john@example.com"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border)] text-base sm:text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
                       />
                     </div>
                   </div>
@@ -225,7 +225,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[11px] text-[var(--color-text-muted)] font-mono">GitHub Repositories</div>
-                    <div className="text-xs font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] transition-colors">
+                    <div className="text-xs font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] transition-colors truncate">
                       github.com/dasrahulprasad05-dev
                     </div>
                   </div>
@@ -243,7 +243,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <div className="text-[11px] text-[var(--color-text-muted)] font-mono">Professional Network</div>
-                    <div className="text-xs font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] transition-colors">
+                    <div className="text-xs font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] transition-colors truncate">
                       linkedin.com/in/rahul-prasad-das
                     </div>
                   </div>

@@ -79,12 +79,12 @@ export default function WorkPage() {
                 placeholder="Search projects by title, stack, or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-base sm:text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-brand)] transition-colors"
               />
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto py-2 sm:py-0 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 py-1 sm:py-0">
               {categories.map((cat) => {
                 const active = activeCategory === cat;
                 const count = getCategoryCount(cat);

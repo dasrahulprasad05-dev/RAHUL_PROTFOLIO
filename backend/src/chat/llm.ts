@@ -21,6 +21,7 @@ export interface GenerateResult {
 const FALLBACK_MODELS = [
   "gemini-3.1-flash-lite",
   "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
 ];
 
@@ -103,13 +104,18 @@ async function generateNonStreaming(
       const data = (await response.json()) as {
         candidates?: Array<{
           content?: {
-            parts?: Array<{ text?: string }>;
+            parts?: Array<{ text?: string; thought?: boolean }>;
           };
         }>;
       };
 
+      const extractedText = (data.candidates?.[0]?.content?.parts ?? [])
+        .filter((part) => !part.thought && Boolean(part.text))
+        .map((part) => part.text ?? "")
+        .join("");
+
       const text =
-        data.candidates?.[0]?.content?.parts?.[0]?.text ||
+        extractedText ||
         "I don't have that information. You can reach out directly via the contact page.";
 
       return { text: text.trim() };
@@ -171,6 +177,29 @@ async function generateStreaming(
 
   async function* tokenGenerator(): AsyncGenerator<string, void, unknown> {
     let buffer = "";
+    const processLine = (line: string): string | null => {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data: ")) return null;
+      const jsonStr = trimmed.slice(6);
+      if (jsonStr === "[DONE]") return null;
+      try {
+        const parsed = JSON.parse(jsonStr) as {
+          candidates?: Array<{
+            content?: {
+              parts?: Array<{ text?: string; thought?: boolean }>;
+            };
+          }>;
+        };
+        const chunkText = (parsed.candidates?.[0]?.content?.parts ?? [])
+          .filter((part) => !part.thought && Boolean(part.text))
+          .map((part) => part.text ?? "")
+          .join("");
+        return chunkText || null;
+      } catch {
+        return null;
+      }
+    };
+
     try {
       while (true) {
         const { done, value } = await reader.read();
@@ -181,28 +210,23 @@ async function generateStreaming(
         buffer = lines.pop() || "";
 
         for (const line of lines) {
-          const trimmed = line.trim();
-          if (trimmed.startsWith("data: ")) {
-            const jsonStr = trimmed.slice(6);
-            try {
-              const parsed = JSON.parse(jsonStr) as {
-                candidates?: Array<{
-                  content?: {
-                    parts?: Array<{ text?: string }>;
-                  };
-                }>;
-              };
-              const chunkText = parsed.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (chunkText) {
-                if (onToken) {
-                  await onToken(chunkText);
-                }
-                yield chunkText;
-              }
-            } catch {
-              // Ignore incomplete SSE json chunks
+          const chunkText = processLine(line);
+          if (chunkText) {
+            if (onToken) {
+              await onToken(chunkText);
             }
+            yield chunkText;
           }
+        }
+      }
+
+      if (buffer.trim()) {
+        const chunkText = processLine(buffer);
+        if (chunkText) {
+          if (onToken) {
+            await onToken(chunkText);
+          }
+          yield chunkText;
         }
       }
     } finally {

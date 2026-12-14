@@ -16,7 +16,8 @@ const socialLinks = [
 ];
 
 const quickLinks = [
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Projects" },
+  { href: "/lab", label: "Lab" },
   { href: "/journey", label: "Journey" },
   { href: "/skills", label: "Skills" },
   { href: "/about", label: "About" },
@@ -34,9 +35,9 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative border-t border-[var(--color-border)] mt-32">
-      <div className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+    <footer className="relative border-t border-[var(--color-border)] mt-16 sm:mt-32">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="font-mono font-bold text-xl tracking-tight">
@@ -92,7 +93,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-6 border-t border-[var(--color-border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-10 sm:mt-16 pt-6 border-t border-[var(--color-border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p className="text-xs text-[var(--color-text-muted)]">
             © {new Date().getFullYear()} Rahul Prasad Das. Built with Next.js + Express.
           </p>
@@ -105,8 +106,9 @@ export default function Footer() {
       {/* Scroll to top */}
       {showScrollTop && (
         <button
+          type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-8 right-8 p-3 rounded-full bg-[var(--color-brand)] text-white shadow-lg hover:bg-[var(--color-brand-dark)] transition-all z-30 animate-fade-in"
+          className="fixed bottom-5 left-5 sm:bottom-6 sm:left-6 p-3 rounded-full bg-[var(--color-surface-elevated)] border border-[var(--color-border)] text-[var(--color-text-primary)] shadow-lg hover:border-[var(--color-brand)] hover:text-[var(--color-brand)] transition-all z-30 animate-fade-in"
           aria-label="Scroll to top"
         >
           <ArrowUp size={20} />

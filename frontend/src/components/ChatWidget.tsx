@@ -199,14 +199,14 @@ export default function ChatWidget() {
   return (
     <>
       {/* ─── Floating Launcher Button ──────────────────────────────────── */}
-      <div className="fixed bottom-6 right-6 z-50 pb-[env(safe-area-inset-bottom,0px)] pr-[env(safe-area-inset-right,0px)]">
+      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 pb-[env(safe-area-inset-bottom,0px)] pr-[env(safe-area-inset-right,0px)]">
         <motion.button
           id="chat-widget-launcher"
           aria-label={isOpen ? "Close AI chat" : "Open AI assistant chat"}
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="group relative flex items-center gap-2.5 h-14 px-5 rounded-full bg-gradient-to-r from-[var(--color-brand)] via-emerald-500 to-teal-400 text-white shadow-xl shadow-[var(--color-brand)]/25 hover:shadow-2xl hover:shadow-[var(--color-brand)]/40 transition-all duration-300 font-medium text-sm"
+          className="group relative flex items-center gap-2.5 h-12 sm:h-14 px-4 sm:px-5 rounded-full bg-gradient-to-r from-[var(--color-brand)] via-emerald-500 to-teal-400 text-white shadow-xl shadow-[var(--color-brand)]/25 hover:shadow-2xl hover:shadow-[var(--color-brand)]/40 transition-all duration-300 font-medium text-sm"
         >
           {isOpen ? (
             <X size={22} className="transition-transform group-hover:rotate-90 duration-200" />
@@ -235,7 +235,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[380px] sm:h-[560px] sm:max-h-[85dvh] z-50 flex flex-col bg-[var(--color-surface)] sm:rounded-2xl sm:border sm:border-[var(--color-border)] shadow-2xl overflow-hidden backdrop-blur-xl h-[100dvh]"
+            className="fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[380px] sm:h-[560px] sm:max-h-[85dvh] z-[80] flex flex-col bg-[var(--color-surface)] sm:rounded-2xl sm:border sm:border-[var(--color-border)] shadow-2xl overflow-hidden backdrop-blur-xl h-[100dvh]"
           >
             {/* ─── Header ─────────────────────────────────────────────── */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-surface-elevated)]/80 backdrop-blur-md">
@@ -403,7 +403,7 @@ export default function ChatWidget() {
             </div>
 
             {/* ─── Input Form & Notice ─────────────────────────────────── */}
-            <div className="p-3 border-t border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60">
+            <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -422,7 +422,7 @@ export default function ChatWidget() {
                     maxLength={500}
                     rows={1}
                     disabled={isLoading}
-                    className="w-full resize-none max-h-24 py-2.5 pl-3 pr-10 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-xs md:text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-1 focus:ring-[var(--color-brand)] transition-all disabled:opacity-50"
+                    className="w-full resize-none max-h-24 py-2.5 pl-3 pr-10 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-base sm:text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-brand)] focus:ring-1 focus:ring-[var(--color-brand)] transition-all disabled:opacity-50"
                   />
                   {input.length > 400 && (
                     <span className="absolute bottom-1 right-2 text-[10px] text-[var(--color-text-muted)] font-mono">

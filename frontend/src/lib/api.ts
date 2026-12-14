@@ -177,12 +177,40 @@ export const api = {
     onDone: (sources: ChatSource[]) => void;
     onError: (error: string) => void;
   }): Promise<void> => {
-    try {
-      const res = await fetch(`${API_BASE}/chat`, {
+    const attemptFetch = async (url: string) =>
+      fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages }),
       });
+
+    try {
+      let res: Response | null = null;
+      const primaryUrl = `${API_BASE}/chat`;
+
+      try {
+        res = await attemptFetch(primaryUrl);
+      } catch {
+        res = null;
+      }
+
+      // If localhost/external backend is unreachable or failed (except rate-limit / bad request),
+      // transparently fall back to the built-in Next.js /api/chat handler.
+      if (
+        API_BASE !== "/api" &&
+        (!res || (!res.ok && res.status !== 400 && res.status !== 429))
+      ) {
+        try {
+          res = await attemptFetch("/api/chat");
+        } catch {
+          // Keep original error handling below if fallback also fails
+        }
+      }
+
+      if (!res) {
+        onError("Network error connecting to AI assistant.");
+        return;
+      }
 
       if (!res.ok) {
         const errorJson = await res.json().catch(() => ({ error: "Failed to connect to chat assistant." }));
@@ -202,6 +230,33 @@ export const api = {
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
+      let receivedTokens = false;
+      let doneEmitted = false;
+      let errorEmitted = false;
+
+      const processLine = (line: string) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith("data: ")) return;
+        const dataStr = trimmed.slice(6);
+        if (dataStr === "[DONE]") return;
+        try {
+          const data = JSON.parse(dataStr);
+          if (data.token) {
+            receivedTokens = true;
+            onToken(data.token);
+          }
+          if (data.done) {
+            doneEmitted = true;
+            onDone(data.sources || []);
+          }
+          if (data.error) {
+            errorEmitted = true;
+            onError(data.error);
+          }
+        } catch {
+          // Ignore partial SSE JSON chunks
+        }
+      };
 
       while (true) {
         const { done, value } = await reader.read();
@@ -212,24 +267,19 @@ export const api = {
         buffer = lines.pop() || "";
 
         for (const line of lines) {
-          const trimmed = line.trim();
-          if (trimmed.startsWith("data: ")) {
-            const dataStr = trimmed.slice(6);
-            try {
-              const data = JSON.parse(dataStr);
-              if (data.token) {
-                onToken(data.token);
-              }
-              if (data.done) {
-                onDone(data.sources || []);
-              }
-              if (data.error) {
-                onError(data.error);
-              }
-            } catch {
-              // Ignore partial SSE JSON chunks
-            }
-          }
+          processLine(line);
+        }
+      }
+
+      if (buffer.trim()) {
+        processLine(buffer);
+      }
+
+      if (!doneEmitted && !errorEmitted) {
+        if (receivedTokens) {
+          onDone([]);
+        } else {
+          onError("The AI assistant did not return a response. Please try again.");
         }
       }
     } catch (err: unknown) {

@@ -42,11 +42,10 @@ function TimelineCard({
 
   return (
     <div
-      className={`relative flex items-start gap-4 ${
-        isLeft
+      className={`relative flex items-start gap-4 ${isLeft
           ? "md:flex-row md:pr-[calc(50%+1.5rem)] pl-12 sm:pl-16 md:pl-0"
           : "md:flex-row-reverse md:pl-[calc(50%+1.5rem)] pl-12 sm:pl-16 md:pr-0"
-      }`}
+        }`}
     >
       {/* Node Dot on the Vertical Line — Pops when milestone is scrolled to */}
       <motion.div
@@ -201,7 +200,7 @@ export default function JourneyPage() {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="relative flex justify-start pl-1 md:pl-0 md:justify-center mb-8"
                 >
-                  <span className="relative z-10 px-5 py-1.5 rounded-full bg-[var(--color-brand)] text-black font-mono font-bold text-xs sm:text-sm shadow-md">
+                  <span className="relative z-10 px-5 py-1.5 rounded-full bg-[var(--color-brand)] text-white font-mono font-bold text-xs sm:text-sm shadow-md">
                     {year}
                   </span>
                 </motion.div>

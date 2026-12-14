@@ -110,6 +110,10 @@ function buildKnowledgeText(): string {
   return sections.join("\n\n");
 }
 
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function getProjectDetail(question: string): string | null {
   const q = question.toLowerCase();
   for (const p of fallbackProjects) {
@@ -117,7 +121,9 @@ function getProjectDetail(question: string): string | null {
       return p.content.slice(0, 3000);
     }
     for (const tech of p.technologies) {
-      const reg = new RegExp(`(^|[^a-zA-Z0-9])${tech.name.trim()}($|[^a-zA-Z0-9])`, "i");
+      const escaped = escapeRegex(tech.name.trim());
+      if (!escaped) continue;
+      const reg = new RegExp(`(^|[^a-zA-Z0-9])${escaped}($|[^a-zA-Z0-9])`, "i");
       if (reg.test(question)) {
         return p.content.slice(0, 3000);
       }
@@ -191,10 +197,14 @@ export async function POST(req: NextRequest) {
     const lastUserMsg = trimmed[trimmed.length - 1]?.content || "";
 
     // 1. If an external backend is configured and live, forward there
-    const backendUrl = process.env.BACKEND_URL;
+    const backendUrl = process.env.BACKEND_URL?.trim();
     if (backendUrl && !backendUrl.includes("localhost")) {
       try {
-        const upstream = await fetch(`${backendUrl.replace(/\/$/, "")}/chat?stream=true`, {
+        const normalizedBackend = backendUrl.replace(/\/$/, "");
+        const backendApiBase = normalizedBackend.endsWith("/api")
+          ? normalizedBackend
+          : `${normalizedBackend}/api`;
+        const upstream = await fetch(`${backendApiBase}/chat?stream=true`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: trimmed }),
@@ -260,6 +270,7 @@ export async function POST(req: NextRequest) {
           process.env.LLM_MODEL?.trim(),
           "gemini-3.1-flash-lite",
           "gemini-3.5-flash",
+          "gemini-3.5-flash-lite",
           "gemini-flash-lite-latest",
         ].filter((m): m is string => Boolean(m))
       )
@@ -308,6 +319,30 @@ export async function POST(req: NextRequest) {
     const stream = new ReadableStream({
       async start(controller) {
         let buffer = "";
+        const encoder = new TextEncoder();
+
+        const processLine = (line: string) => {
+          const trimmedLine = line.trim();
+          if (!trimmedLine.startsWith("data: ")) return;
+          const payload = trimmedLine.slice(6);
+          if (payload === "[DONE]") return;
+          try {
+            const json = JSON.parse(payload);
+            const text = (json.candidates?.[0]?.content?.parts ?? [])
+              .filter((part: { text?: string; thought?: boolean }) => !part.thought && Boolean(part.text))
+              .map((part: { text?: string }) => part.text ?? "")
+              .join("");
+            if (text) {
+              accumulatedText += text;
+              controller.enqueue(
+                encoder.encode(`data: ${JSON.stringify({ token: text })}\n\n`)
+              );
+            }
+          } catch {
+            // Partial chunk
+          }
+        };
+
         try {
           while (true) {
             const { done, value } = await reader.read();
@@ -318,29 +353,27 @@ export async function POST(req: NextRequest) {
             buffer = lines.pop() || "";
 
             for (const line of lines) {
-              const trimmedLine = line.trim();
-              if (trimmedLine.startsWith("data: ")) {
-                try {
-                  const json = JSON.parse(trimmedLine.slice(6));
-                  const text = (json.candidates?.[0]?.content?.parts ?? [])
-                    .map((part: { text?: string }) => part.text ?? "")
-                    .join("");
-                  if (text) {
-                    accumulatedText += text;
-                    controller.enqueue(
-                      new TextEncoder().encode(`data: ${JSON.stringify({ token: text })}\n\n`)
-                    );
-                  }
-                } catch {
-                  // Partial chunk
-                }
-              }
+              processLine(line);
             }
+          }
+
+          if (buffer.trim()) {
+            processLine(buffer);
+          }
+
+          if (!accumulatedText.trim()) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ error: "I couldn't generate a response right now. Please try again." })}\n\n`
+              )
+            );
+            controller.close();
+            return;
           }
 
           const sources = extractSources(lastUserMsg, accumulatedText);
           controller.enqueue(
-            new TextEncoder().encode(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
+            encoder.encode(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
           );
           controller.close();
         } catch (err) {

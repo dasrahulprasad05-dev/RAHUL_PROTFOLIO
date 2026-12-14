@@ -114,7 +114,7 @@ export default function ProjectPage() {
         <motion.nav
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] mb-6"
+          className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--color-text-muted)] mb-6"
         >
           <Link href="/" className="hover:text-[var(--color-brand)] transition-colors">
             Home
@@ -224,11 +224,11 @@ export default function ProjectPage() {
                   >
                     <section.icon size={20} />
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-2">
                       {section.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed break-words">
                       {section.content}
                     </p>
                   </div>
@@ -286,7 +286,7 @@ export default function ProjectPage() {
         )}
 
         {/* Navigation Footer */}
-        <div className="pt-6 border-t border-[var(--color-border)] flex items-center justify-between">
+        <div className="pt-6 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/work"
             className="btn btn-secondary text-sm inline-flex items-center gap-2"

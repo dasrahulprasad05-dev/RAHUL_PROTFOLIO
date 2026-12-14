@@ -217,7 +217,7 @@ export default function ResumePage() {
           </aside>
 
           {/* Main Content / Right Column (8 cols) */}
-          <main className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-8">
             {/* Executive Summary */}
             <SectionWrapper delay={0.1}>
               <div className="card p-6 sm:p-7 border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -371,7 +371,7 @@ export default function ResumePage() {
                 </div>
               </div>
             </SectionWrapper>
-          </main>
+          </div>
         </div>
       </div>
     </div>

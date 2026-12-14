@@ -174,7 +174,7 @@ export default function HomePage() {
             {/* Main Headline with typewriter */}
             <motion.h1
               variants={fadeUp}
-              className="text-[clamp(2.5rem,7vw,4.5rem)] font-black leading-[1.05] tracking-[-0.04em] mb-6"
+              className="text-[clamp(1.85rem,7.5vw,4.5rem)] font-black leading-[1.08] tracking-[-0.04em] mb-6"
             >
               <span className="gradient-text">
                 <TypewriterText text="BUILDING WITH AI." />
@@ -235,7 +235,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="relative glass-panel rounded-2xl p-6 text-center group hover:scale-[1.02] transition-transform duration-300"
+              className="relative glass-panel rounded-2xl p-4 sm:p-6 text-center group hover:scale-[1.02] transition-transform duration-300"
             >
               <stat.icon size={20} className="mx-auto mb-3 opacity-60" style={{ color: stat.color }} />
               <div className="text-3xl md:text-4xl font-black mb-1" style={{ color: stat.color }}>
@@ -256,12 +256,12 @@ export default function HomePage() {
             {/* Left accent bar */}
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[var(--color-brand)] to-[var(--color-accent)]" />
             
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pl-4">
-              <div className="flex items-start gap-4">
-                <div className="shrink-0 p-3 rounded-2xl bg-[var(--color-brand-glow)] text-[var(--color-brand)]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pl-3 sm:pl-4">
+              <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                <div className="shrink-0 p-2.5 sm:p-3 rounded-2xl bg-[var(--color-brand-glow)] text-[var(--color-brand)]">
                   <Brain size={24} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="section-label text-xs">
                     {currentProject.status === "live" ? "Featured Flagship" : "Currently Building"}
                   </span>
@@ -278,7 +278,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-3 self-start md:self-center">
+              <div className="flex flex-wrap items-center gap-3 self-start md:self-center shrink-0">
                 {currentProject.liveUrl && (
                   <a
                     href={currentProject.liveUrl}
@@ -431,7 +431,7 @@ export default function HomePage() {
                           <Github size={12} /> Code
                         </span>
                       )}
-                      <span className="ml-auto text-xs text-[var(--color-brand)] opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                      <span className="ml-auto text-xs text-[var(--color-brand)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center gap-1">
                         View Case Study <ArrowRight size={12} />
                       </span>
                     </div>
@@ -506,16 +506,16 @@ export default function HomePage() {
 
       {/* ─── CTA Section ───────────────────────────────── */}
       <SectionWrapper className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-brand)] to-[var(--color-brand-dark)] p-12 md:p-16 text-center text-white">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--color-brand)] to-[var(--color-brand-dark)] p-7 sm:p-12 md:p-16 text-center text-white">
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-0 left-0 w-40 h-40 rounded-full bg-white blur-[80px]" />
             <div className="absolute bottom-0 right-0 w-60 h-60 rounded-full bg-[var(--color-accent)] blur-[100px]" />
           </div>
           <div className="relative z-10">
-            <h2 className="text-3xl md:text-4xl font-black mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
               Let&apos;s build something together
             </h2>
-            <p className="text-white/80 max-w-lg mx-auto mb-8 text-lg">
+            <p className="text-white/80 max-w-lg mx-auto mb-8 text-base sm:text-lg">
               I&apos;m always open to discussing new projects, internship
               opportunities, or interesting collaborations.
             </p>
