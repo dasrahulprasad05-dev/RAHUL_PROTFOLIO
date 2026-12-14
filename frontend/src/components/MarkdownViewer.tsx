@@ -176,7 +176,7 @@ function renderInline(text: string): React.ReactNode {
           href={linkHref}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="inline-flex items-center gap-1 text-[var(--color-brand)] underline underline-offset-4 hover:opacity-80 font-medium"
+          className="inline-flex flex-wrap items-center gap-1 text-[var(--color-brand)] underline underline-offset-4 hover:opacity-80 font-medium break-all"
         >
           {linkText}
           {isExternal && <ExternalLink size={12} className="inline opacity-70" />}

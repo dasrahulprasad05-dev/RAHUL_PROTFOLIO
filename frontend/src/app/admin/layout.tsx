@@ -78,6 +78,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <div className="min-h-[calc(100dvh-5rem)] flex">
       {/* Mobile sidebar toggle */}
       <button
+        type="button"
+        aria-label={sidebarOpen ? "Close admin menu" : "Open admin menu"}
         onClick={() => setSidebarOpen(!sidebarOpen)}
         className="lg:hidden fixed bottom-6 right-6 z-50 p-3 rounded-full bg-[var(--color-brand)] text-white shadow-lg"
       >
@@ -146,8 +148,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       )}
 
       {/* Main Content */}
-      <div className="flex-1 overflow-x-hidden">
-        <div className="p-6 lg:p-8 max-w-6xl">
+      <div className="flex-1 min-w-0 overflow-x-hidden">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-6xl w-full">
           {children}
         </div>
       </div>

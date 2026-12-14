@@ -28,7 +28,7 @@ export default function AdminBuildLog() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-bold">Build Log</h1>
           <p className="text-sm text-[var(--color-text-muted)]">{logs.length} entries</p>
@@ -59,7 +59,7 @@ export default function AdminBuildLog() {
                 </div>
                 <p className="text-xs text-[var(--color-text-muted)] line-clamp-2">{log.content.replace(/[#*\-✅→✓]/g, "").slice(0, 120)}</p>
                 {log.tags && (
-                  <div className="flex gap-1 mt-2">
+                  <div className="flex flex-wrap gap-1 mt-2">
                     {log.tags.split(",").map((t) => <span key={t} className="badge text-[10px]">{t.trim()}</span>)}
                   </div>
                 )}
@@ -74,8 +74,8 @@ export default function AdminBuildLog() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto p-6 pt-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-2xl p-6">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto p-3 sm:p-6 pt-16 sm:pt-20">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-2xl p-4 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold">{editing.id ? "Edit" : "New"} Build Log Entry</h2>
               <button onClick={() => setEditing(null)}><X size={20} /></button>

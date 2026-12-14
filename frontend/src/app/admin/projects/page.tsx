@@ -46,7 +46,7 @@ export default function AdminProjects() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-bold">Projects</h1>
           <p className="text-sm text-[var(--color-text-muted)]">{projects.length} projects</p>
@@ -81,7 +81,7 @@ export default function AdminProjects() {
             className="card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className={`text-xs font-mono status-${proj.status}`}>
                   {proj.status.replace("-", " ").toUpperCase()}
                 </span>
@@ -129,13 +129,13 @@ export default function AdminProjects() {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto p-6 pt-20">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-start justify-center overflow-y-auto p-3 sm:p-6 pt-16 sm:pt-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-2xl p-6"
+            className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-2xl p-4 sm:p-6"
           >
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <h2 className="text-lg font-bold">
                 {editing.id ? "Edit Project" : "New Project"}
               </h2>

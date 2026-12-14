@@ -99,7 +99,7 @@ export default function AdminChatLogsPage() {
 
       {/* ─── Filters & Summary ───────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-[var(--color-surface-elevated)] border border-[var(--color-border)]">
-        <div className="flex items-center gap-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <Filter size={14} className="text-[var(--color-text-muted)] mr-1" />
           <span className="text-[var(--color-text-muted)] font-medium mr-2">Filter:</span>
           {(
@@ -123,7 +123,7 @@ export default function AdminChatLogsPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[var(--color-text-muted)] font-mono">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-[var(--color-text-muted)] font-mono">
           <span>Total: <strong className="text-[var(--color-text-primary)]">{pagination.total}</strong></span>
           <span>•</span>
           <span className="text-emerald-500">Answered: <strong>{answeredCount}</strong></span>
@@ -163,12 +163,12 @@ export default function AdminChatLogsPage() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
                   {log.answered ? (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                       <CheckCircle2 size={12} />
                       Answered
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25">
                       <HelpCircle size={12} />
                       Fallback Triggered
                     </span>
@@ -241,7 +241,7 @@ export default function AdminChatLogsPage() {
 
       {/* ─── Pagination Controls ─────────────────────────────────────────── */}
       {pagination.totalPages > 1 && (
-        <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--color-border)]">
           <p className="text-xs text-[var(--color-text-muted)]">
             Showing Page {pagination.page} of {pagination.totalPages} ({pagination.total} total)
           </p>

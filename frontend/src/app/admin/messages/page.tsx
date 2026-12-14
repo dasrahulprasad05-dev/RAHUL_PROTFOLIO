@@ -91,17 +91,17 @@ export default function AdminMessages() {
               animate={{ opacity: 1, x: 0 }}
               className="card"
             >
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <h2 className="text-lg font-bold">{selected.subject}</h2>
-                  <p className="text-sm text-[var(--color-text-secondary)]">
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-lg font-bold break-words">{selected.subject}</h2>
+                  <p className="text-sm text-[var(--color-text-secondary)] break-words">
                     From <span className="font-medium">{selected.name}</span> ({selected.email})
                   </p>
                   <p className="text-xs text-[var(--color-text-muted)] mt-1">
                     {new Date(selected.createdAt).toLocaleString()}
                   </p>
                 </div>
-                <div className="flex gap-1">
+                <div className="flex gap-1 shrink-0">
                   <button
                     onClick={() => handleStatus(selected.id, "read")}
                     className="p-2 rounded-lg hover:bg-[var(--color-success)]/10 text-[var(--color-success)]"

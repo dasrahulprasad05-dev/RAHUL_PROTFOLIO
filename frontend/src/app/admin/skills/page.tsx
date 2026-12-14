@@ -42,7 +42,7 @@ export default function AdminSkills() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-bold">Skills</h1>
           <p className="text-sm text-[var(--color-text-muted)]">{skills.length} skills</p>
@@ -62,12 +62,12 @@ export default function AdminSkills() {
           </h2>
           <div className="space-y-2">
             {items.map((skill) => (
-              <div key={skill.id} className="card flex items-center justify-between py-3 px-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-medium text-sm">{skill.name}</span>
+              <div key={skill.id} className="card flex items-center justify-between gap-3 py-3 px-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                  <span className="font-medium text-sm break-words">{skill.name}</span>
                   <span className="badge text-[10px]">{skill.level}</span>
                 </div>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 shrink-0">
                   <button onClick={() => setEditing(skill)} className="p-1.5 rounded-lg hover:bg-[var(--color-brand-glow)] text-[var(--color-brand)]">
                     <Edit2 size={14} />
                   </button>
@@ -83,11 +83,11 @@ export default function AdminSkills() {
 
       {/* Edit Modal */}
       {editing && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-6">
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-md p-6"
+            className="bg-[var(--color-surface-elevated)] rounded-2xl border border-[var(--color-border)] w-full max-w-md max-h-[88dvh] overflow-y-auto p-4 sm:p-6"
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold">{editing.id ? "Edit Skill" : "New Skill"}</h2>

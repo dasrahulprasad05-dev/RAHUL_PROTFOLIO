@@ -83,7 +83,7 @@ export default function SkillsPage() {
 
         {/* Category Filter Tabs */}
         <SectionWrapper delay={0.12}>
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8 scrollbar-none">
+          <div className="flex flex-wrap items-center gap-2 pb-2 mb-8">
             {["All", ...categories].map((cat) => {
               const active = activeCategory === cat;
               return (
@@ -131,20 +131,20 @@ export default function SkillsPage() {
                   className="card p-6 border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-brand)]/50 transition-all"
                 >
                   {/* Category Header */}
-                  <div className="flex items-center justify-between mb-6 pb-3 border-b border-[var(--color-border-subtle)]">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-[var(--color-border-subtle)]">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                         style={{ backgroundColor: `${meta.color}15`, color: meta.color }}
                       >
                         <Icon size={20} />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h2 className="font-bold text-base text-[var(--color-text-primary)]">{category}</h2>
-                        <p className="text-xs text-[var(--color-text-muted)] font-mono">{meta.label}</p>
+                        <p className="text-xs text-[var(--color-text-muted)] font-mono break-words">{meta.label}</p>
                       </div>
                     </div>
-                    <span className="text-xs font-mono text-[var(--color-text-muted)] bg-[var(--color-surface-alt)] px-2.5 py-1 rounded-lg">
+                    <span className="text-xs font-mono text-[var(--color-text-muted)] bg-[var(--color-surface-alt)] px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0">
                       {grouped[category]?.length || 0} items
                     </span>
                   </div>
