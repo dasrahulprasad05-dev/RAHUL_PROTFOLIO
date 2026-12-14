@@ -59,6 +59,7 @@ export default function RootLayout({
       </head>
       <body className="noise-bg">
         <ThemeProvider>
+          <div aria-hidden="true" className="blueprint-backdrop" />
           <Navbar />
           <main className="min-h-screen pt-20">{children}</main>
           <Footer />

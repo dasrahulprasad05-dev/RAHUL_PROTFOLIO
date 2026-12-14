@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useInView, animate } from "framer-motion";
 import {
   ArrowRight, Brain, Sparkles, BookOpen, Target, ExternalLink, ChevronRight,
-  Zap, Code2, Layers, Rocket
+  Zap, Code2, Layers, Rocket, Terminal, GraduationCap, Cpu
 } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
 import NeonSwimBackdrop from "@/components/NeonSwimBackdrop";
@@ -135,83 +135,190 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* ─── Hero ──────────────────────────────────────── */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-        {/* Background Gradient Orbs — Enhanced with parallax-like movement */}
+      <section className="relative min-h-[82vh] flex items-center justify-center overflow-hidden">
+        {/* Static Hero Focal Spotlight */}
         <div
+          aria-hidden="true"
           className="absolute inset-0 overflow-hidden pointer-events-none"
           style={{
-            WebkitMaskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
-            maskImage: 'linear-gradient(to bottom, #000 60%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 65%, transparent 100%)',
+            maskImage: 'linear-gradient(to bottom, #000 65%, transparent 100%)',
           }}
         >
-          <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-[var(--color-brand)] opacity-[0.08] blur-[120px]" />
-          <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-[var(--color-accent)] opacity-[0.06] blur-[120px]" />
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[var(--color-brand)] to-[var(--color-accent)] opacity-[0.04] blur-[100px]" />
+          <div className="absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-[var(--color-brand)] opacity-[0.10] blur-[130px]" />
+          <div className="absolute -bottom-32 -left-24 w-[440px] h-[440px] rounded-full bg-[var(--color-accent)] opacity-[0.07] blur-[120px]" />
         </div>
 
-        {/* Decorative grid pattern */}
-        <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{
-          backgroundImage: `radial-gradient(circle, var(--color-text-primary) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }} />
-
-        <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl mx-auto md:mx-0 text-center md:text-left"
-          >
-            {/* Label with glowing border */}
-            <motion.div variants={fadeUp} className="mb-6 flex justify-center md:justify-start">
-              <span className="section-label badge-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full border bg-[var(--color-surface-elevated)]">
-                <span className="w-2 h-2 rounded-full bg-[var(--color-success)]">
-                  <span className="block w-2 h-2 rounded-full bg-[var(--color-success)] animate-ping" />
+        <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+            {/* Left Column: Headline & CTAs */}
+            <motion.div
+              variants={stagger}
+              initial="hidden"
+              animate="visible"
+              className="lg:col-span-7 text-center lg:text-left"
+            >
+              {/* Label */}
+              <motion.div variants={fadeUp} className="mb-6 flex justify-center lg:justify-start">
+                <span className="section-label badge-glow inline-flex items-center gap-2 px-4 py-1.5 rounded-full border bg-[var(--color-surface-elevated)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--color-success)]" />
+                  {settings.hero_title ? "Available for opportunities" : "Portfolio"}
                 </span>
-                {settings.hero_title ? "Available for opportunities" : "Portfolio"}
-              </span>
+              </motion.div>
+
+              {/* Main Headline with typewriter */}
+              <motion.h1
+                variants={fadeUp}
+                className="text-[clamp(1.85rem,7vw,4.25rem)] font-black leading-[1.08] tracking-[-0.04em] mb-6"
+              >
+                <span className="gradient-text">
+                  <TypewriterText text="BUILDING WITH AI." />
+                </span>
+                <br />
+                <span className="text-[var(--color-text-primary)]">LEARNING IN PUBLIC.</span>
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.div variants={fadeUp} className="mb-3">
+                <h2 className="text-xl md:text-2xl font-semibold text-[var(--color-text-primary)]">
+                  {settings.site_title || "Rahul Prasad Das"}
+                </h2>
+              </motion.div>
+
+              <motion.p
+                variants={fadeUp}
+                className="text-[var(--color-text-secondary)] text-base sm:text-lg md:text-xl font-medium mb-8 max-w-2xl mx-auto lg:mx-0"
+              >
+                {settings.hero_subtitle || "AI/ML • Data • Full Stack"}
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div variants={fadeUp} className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4">
+                <Link href="/work" className="btn btn-primary group">
+                  Explore my work
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+                <Link href="/resume" className="btn btn-secondary">
+                  View Resume
+                </Link>
+              </motion.div>
             </motion.div>
 
-            {/* Main Headline with typewriter */}
-            <motion.h1
-              variants={fadeUp}
-              className="text-[clamp(1.85rem,7.5vw,4.5rem)] font-black leading-[1.08] tracking-[-0.04em] mb-6"
+            {/* Right Column: Static System Architecture Snapshot Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="lg:col-span-5"
             >
-              <span className="gradient-text">
-                <TypewriterText text="BUILDING WITH AI." />
-              </span>
-              <br />
-              <span className="text-[var(--color-text-primary)]">LEARNING IN PUBLIC.</span>
-            </motion.h1>
+              <div className="card p-5 sm:p-6 border-[var(--color-border)] bg-[var(--color-surface-elevated)] shadow-xl">
+                <NeonSwimBackdrop variant="intense" />
 
-            {/* Subtitle */}
-            <motion.div variants={fadeUp} className="mb-4">
-              <h2 className="text-xl md:text-2xl font-semibold text-[var(--color-text-primary)]">
-                {settings.site_title || "Rahul Prasad Das"}
-              </h2>
+                {/* Card Header */}
+                <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--color-border-subtle)]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Terminal size={15} className="text-[var(--color-brand)] shrink-0" />
+                    <span className="font-mono text-xs font-semibold text-[var(--color-text-primary)] truncate">
+                      system-architecture.ts
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 shrink-0">
+                    10+ SYSTEMS
+                  </span>
+                </div>
+
+                {/* Architecture Rows */}
+                <div className="space-y-3 mb-5">
+                  <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--color-brand-glow)] text-[var(--color-brand)] flex items-center justify-center shrink-0 mt-0.5">
+                      <Cpu size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono font-bold text-[var(--color-text-primary)]">
+                        AI &amp; RAG Pipelines
+                      </div>
+                      <div className="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                        Odia/Hindi NLP · Vector Search · Clinical Guardrails
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--color-brand-glow)] text-[var(--color-brand)] flex items-center justify-center shrink-0 mt-0.5">
+                      <Layers size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono font-bold text-[var(--color-text-primary)]">
+                        Full-Stack Web Stack
+                      </div>
+                      <div className="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                        Next.js 16 · React 19 · TypeScript · PostgreSQL
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-[var(--color-surface-alt)] border border-[var(--color-border-subtle)] flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--color-brand-glow)] text-[var(--color-brand)] flex items-center justify-center shrink-0 mt-0.5">
+                      <GraduationCap size={16} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono font-bold text-[var(--color-text-primary)]">
+                        B.Tech CSE · ABIT Cuttack
+                      </div>
+                      <div className="text-xs text-[var(--color-text-secondary)] mt-0.5">
+                        2023–2027 · 8.6 CGPA · Cuttack, Odisha
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Flagship Quick Links */}
+                <div className="grid grid-cols-2 gap-2.5 mb-4">
+                  <Link
+                    href="/work/swasthya-sathi-ai"
+                    className="p-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-brand)] transition-colors group"
+                  >
+                    <div className="text-[10px] font-mono text-emerald-700 dark:text-emerald-300 font-semibold">
+                      LIVE AI APP
+                    </div>
+                    <div className="text-xs font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] truncate mt-0.5">
+                      Swasthya Sathi AI
+                    </div>
+                  </Link>
+                  <Link
+                    href="/work/abit-eventhub"
+                    className="p-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] hover:border-[var(--color-brand)] transition-colors group"
+                  >
+                    <div className="text-[10px] font-mono text-[var(--color-brand)] font-semibold">
+                      CAMPUS PLATFORM
+                    </div>
+                    <div className="text-xs font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-brand)] truncate mt-0.5">
+                      ABIT EventHub
+                    </div>
+                  </Link>
+                </div>
+
+                {/* Card Footer */}
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border-subtle)] text-xs font-mono">
+                  <Link
+                    href="/lab"
+                    className="text-[var(--color-brand)] hover:underline font-semibold flex items-center gap-1"
+                  >
+                    Try AI Lab <ArrowRight size={12} />
+                  </Link>
+                  <Link
+                    href="/work"
+                    className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] flex items-center gap-1"
+                  >
+                    All 10 Projects <ChevronRight size={13} />
+                  </Link>
+                </div>
+              </div>
             </motion.div>
-
-            <motion.p
-              variants={fadeUp}
-              className="text-[var(--color-text-secondary)] text-lg md:text-xl font-medium mb-8"
-            >
-              {settings.hero_subtitle || "AI/ML • Data • Full Stack"}
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4">
-              <Link href="/work" className="btn btn-primary group">
-                Explore my work
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-              <Link href="/resume" className="btn btn-secondary">
-                View Resume
-              </Link>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
