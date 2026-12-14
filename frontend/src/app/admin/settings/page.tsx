@@ -16,6 +16,12 @@ const settingsFields = [
   { key: "currently_preparing", label: "Currently Preparing For", type: "text" },
   { key: "current_goal", label: "Current Goal", type: "text" },
   { key: "about_text", label: "About Text", type: "textarea" },
+  { key: "contact_email", label: "Contact Email", type: "text" },
+  { key: "contact_phone", label: "Mobile / Phone Number", type: "text" },
+  { key: "contact_location", label: "Address / Location", type: "text" },
+  { key: "github_url", label: "GitHub URL", type: "text" },
+  { key: "linkedin_url", label: "LinkedIn URL", type: "text" },
+  { key: "instagram_url", label: "Instagram URL", type: "text" },
   { key: "resume_url", label: "Resume URL", type: "text" },
 ];
 

@@ -656,6 +656,8 @@ export const fallbackSettings: Record<string, string> = {
   current_goal: "Software Engineering & AI/ML Opportunities",
   resume_url: "/resume.pdf",
   contact_email: "dasrahulprasad05@gmail.com",
+  contact_phone: "",
+  contact_location: "Cuttack, Odisha, India (IST / UTC+5:30)",
   github_url: "https://github.com/dasrahulprasad05-dev",
   linkedin_url: "https://linkedin.com/in/rahul-prasad-das",
   instagram_url: "https://www.instagram.com/the___cyber__rahul/",

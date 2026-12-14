@@ -146,10 +146,16 @@ export default function ChatWidget() {
       },
     ]);
 
-    const apiMessagesPayload = newMessages.map((m) => ({
-      role: m.role,
-      content: m.content,
-    }));
+    const apiMessagesPayload = newMessages
+      .filter((m) => m.content.trim().length > 0)
+      .slice(-6)
+      .map((m) => ({
+        role: m.role,
+        content:
+          m.role === "assistant"
+            ? m.content.trim().slice(0, 1500)
+            : m.content.trim().slice(0, 500),
+      }));
 
     await api.sendChatMessageStream({
       messages: apiMessagesPayload,

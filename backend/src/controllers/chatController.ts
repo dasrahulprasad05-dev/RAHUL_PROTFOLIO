@@ -16,13 +16,19 @@ const chatRequestSchema = z.object({
           .string()
           .trim()
           .min(1, "Message content cannot be empty")
-          .max(500, "Message content cannot exceed 500 characters"),
+          .max(8000, "Message content is too long"),
       })
     )
     .min(1, "At least one message is required")
-    .refine((msgs) => msgs[msgs.length - 1]?.role === "user", {
-      message: "The last message must be from 'user'",
-    }),
+    .refine(
+      (msgs) => {
+        const last = msgs[msgs.length - 1];
+        return last?.role === "user" && last.content.length <= 1000;
+      },
+      {
+        message: "The last message must be a user query under 1000 characters",
+      }
+    ),
 });
 
 /**
@@ -41,15 +47,19 @@ export async function handleChat(req: Request, res: Response): Promise<void> {
   }
 
   const allMessages = parseResult.data.messages;
-  // Keep max 6 messages, ending with the user's latest query
-  const trimmedMessages = allMessages.slice(-6);
+  // Keep max 6 messages, trimming long assistant history so context stays focused
+  const trimmedMessages = allMessages.slice(-6).map((m) => ({
+    role: m.role,
+    content: m.role === "assistant" ? m.content.slice(0, 1500) : m.content.slice(0, 500),
+  }));
   const lastUserMessage = trimmedMessages[trimmedMessages.length - 1].content;
   const isStream = req.query.stream !== "false";
 
   try {
+    const conversationText = trimmedMessages.map((m) => m.content).join(" ");
     const [pack, projectDetail] = await Promise.all([
       getKnowledge(),
-      getProjectDetail(lastUserMessage),
+      getProjectDetail(lastUserMessage, conversationText),
     ]);
 
     const systemPrompt = buildSystemPrompt(pack.plainText, projectDetail);

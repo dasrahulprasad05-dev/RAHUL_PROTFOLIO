@@ -114,12 +114,10 @@ export function invalidateKnowledgeCache(): void {
 function buildPlainText(structured: StructuredKnowledge): string {
   const sections: string[] = [];
 
-  // 1. ABOUT
-  const aboutLines: string[] = ["=== ABOUT ==="];
+  // 1. ABOUT & CONTACT
+  const aboutLines: string[] = ["=== ABOUT & CONTACT ==="];
   const settings = structured.about;
-  if (settings.site_title) {
-    aboutLines.push(`Name: ${settings.site_title}`);
-  }
+  aboutLines.push(`Name: ${settings.site_title || "Rahul Prasad Das"}`);
   if (settings.site_tagline) {
     aboutLines.push(`Tagline: ${settings.site_tagline}`);
   }
@@ -131,6 +129,16 @@ function buildPlainText(structured: StructuredKnowledge): string {
   } else if (settings.site_description) {
     aboutLines.push(`Description: ${settings.site_description}`);
   }
+  aboutLines.push(`Address / Base Location: ${settings.contact_location || "Cuttack, Odisha, India (IST / UTC+5:30)"}`);
+  aboutLines.push(`Contact Email: ${settings.contact_email || "dasrahulprasad05@gmail.com"}`);
+  if (settings.contact_phone && settings.contact_phone.trim()) {
+    aboutLines.push(`Mobile / Phone Number: ${settings.contact_phone.trim()}`);
+  } else {
+    aboutLines.push("Mobile / Phone Number: Not publicly listed on the website (visitors can reach Rahul via email dasrahulprasad05@gmail.com or the /contact page; replies within 24 hours).");
+  }
+  aboutLines.push("College: Ajay Binay Institute of Technology (ABIT), Cuttack, Odisha, India (B.Tech CSE, 2023-2027)");
+  aboutLines.push("Engineering Philosophy: Grounded AI Systems (RAG, hallucination guardrails), Pragmatic Engineering (clean typed modular code), Product-Minded Mindset (end-to-end UX).");
+  aboutLines.push("Portfolio Highlights: 10+ Projects Built, 33+ Technologies, 3+ AI/ML Apps, 10+ Live Demos, responds to contact inquiries within 24 hours.");
   if (settings.currently_building_title || settings.currently_building_description) {
     aboutLines.push(`Currently Building: ${[settings.currently_building_title, settings.currently_building_description].filter(Boolean).join(" - ")}`);
   }
@@ -142,9 +150,6 @@ function buildPlainText(structured: StructuredKnowledge): string {
   }
   if (settings.current_goal) {
     aboutLines.push(`Current Goal: ${settings.current_goal}`);
-  }
-  if (settings.contact_email) {
-    aboutLines.push(`Contact Email: ${settings.contact_email}`);
   }
   sections.push(aboutLines.join("\n"));
 
@@ -247,20 +252,52 @@ function buildPlainText(structured: StructuredKnowledge): string {
       if (p.results) {
         projLines.push(`  Results: ${p.results}`);
       }
+      if (p.challenges) {
+        projLines.push(`  Engineering Challenges: ${p.challenges}`);
+      }
+      if (p.learnings) {
+        projLines.push(`  Key Learnings: ${p.learnings}`);
+      }
       if (p.githubUrl) {
         projLines.push(`  GitHub: ${p.githubUrl}`);
       }
       if (p.liveUrl) {
         projLines.push(`  Live: ${p.liveUrl}`);
       }
+      if (p.demoUrl) {
+        projLines.push(`  Demo: ${p.demoUrl}`);
+      }
     }
   }
   sections.push(projLines.join("\n"));
 
-  // 8. LINKS
+  // 8. BUILD LOGS & AI LAB
+  if (structured.buildLogs.length > 0) {
+    const blLines: string[] = ["=== BUILD LOGS ==="];
+    for (const b of structured.buildLogs.slice(0, 5)) {
+      const dateStr = new Date(b.date).toISOString().slice(0, 10);
+      blLines.push(`- [${dateStr}] ${b.title}${b.tags ? ` (Tags: ${b.tags})` : ""}`);
+      blLines.push(`  Summary: ${b.content.replace(/\n+/g, " ").slice(0, 300)}`);
+    }
+    sections.push(blLines.join("\n"));
+  }
+
+  sections.push(
+    "=== WEBSITE PAGES & AI LAB ===\n" +
+      "- Home (/): Hero, stats, currently building showcase, featured projects, recent build logs.\n" +
+      "- Projects (/work & /work/<slug>): Full portfolio catalog with category filters (All, AI/ML, Data, Web, Hackathon) and detailed case studies.\n" +
+      "- AI Lab (/lab): Interactive demos — RAG Pipeline Explorer (bge-small-en-v1.5, cosine similarity k=3), Token & Cost Estimator (Gemini, GPT-4o Mini, DeepSeek-V3, Claude 3.5 Sonnet), and Vector Cosine Simulator.\n" +
+      "- Journey (/journey): Chronological engineering timeline from 2023 to 2026.\n" +
+      "- Skills (/skills): Categorized skill matrix with proficiency scale (Learning, Practicing, Proficient, Expert).\n" +
+      "- About (/about): Background, engineering philosophy, education, and honors.\n" +
+      "- Contact (/contact): Contact form, email copy, social links, Cuttack Odisha location, 24-hour response guarantee.\n" +
+      "- Resume (/resume & /resume.pdf): Printable curriculum vitae and PDF download."
+  );
+
+  // 9. LINKS
   const linkLines: string[] = ["=== LINKS ==="];
   if (settings.contact_email) {
-    linkLines.push(`- Email: mailto:${settings.contact_email}`);
+    linkLines.push(`- Email: mailto:${settings.contact_email} (${settings.contact_email})`);
   }
   if (settings.github_url) {
     linkLines.push(`- GitHub: ${settings.github_url}`);
@@ -268,6 +305,7 @@ function buildPlainText(structured: StructuredKnowledge): string {
   if (settings.linkedin_url) {
     linkLines.push(`- LinkedIn: ${settings.linkedin_url}`);
   }
+  linkLines.push(`- Instagram: ${settings.instagram_url || "https://www.instagram.com/the___cyber__rahul/"} (@the___cyber__rahul)`);
   if (settings.resume_url) {
     linkLines.push(`- Resume: ${settings.resume_url}`);
   }
@@ -473,34 +511,55 @@ function matchesWord(text: string, keyword: string): boolean {
   return regex.test(text);
 }
 
-/**
- * If the question contains a project title, slug, or technology name (case-insensitive),
- * returns that project's full `content` markdown, truncated to ~3000 characters;
- * otherwise returns null.
- */
-export async function getProjectDetail(question: string): Promise<string | null> {
-  if (!question || typeof question !== "string") {
-    return null;
-  }
-
-  const q = question.toLowerCase();
-  const pack = await getKnowledge();
-  const projects = pack.structured.projects;
-
-  // 1. Direct match on project title or slug
+function findMatchingProject(text: string, projects: PublicProject[]): PublicProject | null {
+  const q = text.toLowerCase();
+  // 1. Direct match on full title or slug
   for (const project of projects) {
     const titleMatch = project.title && q.includes(project.title.toLowerCase());
     const slugMatch = project.slug && q.includes(project.slug.toLowerCase());
     if (titleMatch || slugMatch) {
-      return truncateContent(project.content);
+      return project;
+    }
+  }
+  // 2. Partial match on distinctive project title/slug keywords (e.g. "swasthya", "abit", "arogya", "nexus", "campuslink")
+  for (const project of projects) {
+    const slugTokens = project.slug.toLowerCase().split("-").filter((t) => t.length >= 4);
+    if (slugTokens.some((tok) => matchesWord(q, tok))) {
+      return project;
+    }
+  }
+  return null;
+}
+
+/**
+ * Finds the relevant project case study from the latest question or conversation history,
+ * returning its full `content` markdown (plus challenges/learnings), truncated to ~4500 chars.
+ */
+export async function getProjectDetail(question: string, conversationText?: string): Promise<string | null> {
+  if (!question || typeof question !== "string") {
+    return null;
+  }
+
+  const pack = await getKnowledge();
+  const projects = pack.structured.projects;
+
+  const directMatch = findMatchingProject(question, projects);
+  if (directMatch) {
+    return truncateContent(directMatch.content, 4500);
+  }
+
+  if (conversationText) {
+    const contextMatch = findMatchingProject(conversationText, projects);
+    if (contextMatch) {
+      return truncateContent(contextMatch.content, 4500);
     }
   }
 
-  // 2. Match on technology name
+  // 3. Match on technology name in latest question
   for (const project of projects) {
     for (const tech of project.technologies) {
       if (matchesWord(question, tech)) {
-        return truncateContent(project.content);
+        return truncateContent(project.content, 4500);
       }
     }
   }
