@@ -171,7 +171,7 @@ export default function HomePage() {
                 variants={fadeUp}
                 className="text-[clamp(1.85rem,7vw,4.25rem)] font-black leading-[1.08] tracking-[-0.04em] mb-6"
               >
-                <span className="gradient-text">
+                <span className="gradient-text-live">
                   <TypewriterText text="BUILDING WITH AI." />
                 </span>
                 <br />

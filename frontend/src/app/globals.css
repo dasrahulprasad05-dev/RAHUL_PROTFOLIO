@@ -317,6 +317,40 @@ a {
   background-clip: text;
 }
 
+/* ─── Live Color-Flowing Hero Headline Text ─────────── */
+.gradient-text-live {
+  background: linear-gradient(
+    115deg,
+    #4F46E5 0%,
+    #0284C7 25%,
+    #7C3AED 50%,
+    #059669 75%,
+    #4F46E5 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gradient-shift 5.5s ease-in-out infinite;
+  }
+}
+
+.dark .gradient-text-live {
+  background: linear-gradient(
+    115deg,
+    #818CF8 0%,
+    #22D3EE 25%,
+    #C084FC 50%,
+    #34D399 75%,
+    #818CF8 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 /* ─── Status Indicators ─────────────────────────────── */
 .status-live {
   color: var(--color-success);

@@ -118,17 +118,19 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          scrolled || mobileOpen
-            ? "backdrop-blur-xl border-b border-[var(--color-border)] shadow-sm"
-            : "md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-b border-[var(--color-border-subtle)] md:border-b-0"
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
+          mobileOpen
+            ? "border-b border-[var(--color-border)] shadow-sm"
+            : scrolled
+            ? "backdrop-blur-xl border-b border-[var(--color-border-subtle)] shadow-sm"
+            : "border-b border-transparent"
         }`}
         style={{
           backgroundColor: mobileOpen
             ? "var(--color-surface)"
             : scrolled
-            ? "color-mix(in oklab, var(--color-surface) 95%, transparent)"
-            : "color-mix(in oklab, var(--color-surface) 88%, transparent)",
+            ? "color-mix(in oklab, var(--color-surface) 72%, transparent)"
+            : "transparent",
         }}
       >
         <nav
